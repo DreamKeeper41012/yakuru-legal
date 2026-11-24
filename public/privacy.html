@@ -20,7 +20,7 @@
 
 <main class="wrap">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective April 20, 2026 · Last updated November 21, 2026 · Applies to the Yakuru Ring app (iOS, Android, Wear OS), the Yakuru app for Garmin watches, the Ultra Ring, and yakuruhealth.com</p>
+  <p class="meta">Effective April 20, 2026 · Last updated November 23, 2026 · Applies to the Yakuru Ring app (iOS, Android, Wear OS), the Yakuru app for Garmin watches, the Ultra Ring, and yakuruhealth.com</p>
 
   <p class="lead">Your privacy is fundamental to Yakuru. This policy explains what data we collect, how we use it, who we share it with, and the rights you have over your personal information. We do not sell your data.</p>
 
@@ -68,6 +68,13 @@
     <li><strong>Transaction data</strong> — subscription status, order history, payment method (last 4 digits only)</li>
     <li><strong>Location data</strong> — used to map outdoor workout routes, find nearby clinics, and set your timezone for jet lag features</li>
     <li><strong>Approximate location for weather</strong> — to show the weather, official weather warnings and your town's name, your phone rounds its position to about 1 km before sending it: to Apple Weather on iPhone, or to Yakuru's server, which asks our weather provider Open-Meteo; for warnings, to Yakuru's server; and to your phone's map service (Apple, or usually Google on Android) for the town's name. Yakuru does not keep that position.</li>
+    <!-- D27 B (Stewart 23 Nov 2026, his words verbatim). Do NOT publish before the server changes are live
+         (log_positions_redacted_enabled, weather_positions_not_kept_enabled, the nginx weather log format):
+         yakuru-app docs/QA-11-23/impl/APP-D27-PERF.md. Publishing order: FINAL-PLAN-2026-11-23.md section 3 item 10.
+         S-T1 ANSWERED (Stewart 23 Nov, M11 item 40: "Add 'and around it'."): ski Plan asks heights for a 7 x 7
+         grid up to 3 km around the start (conditions_search_sheet.dart). The line below is his text plus his
+         three words. Strip this comment before publishing. -->
+    <li><strong>Route heights</strong> — To plan a route, Yakuru's server asks Open-Meteo for the height of the ground at your chosen start and around it, and along the route, using positions to about 11 m. Yakuru does not keep these positions.</li>
   </ul>
   <p class="note">We never collect financial information directly. All payments are processed securely through Stripe and Shopify, which hold PCI-DSS Level 1 certification.</p>
 
@@ -148,13 +155,26 @@
   <p>We share your data only in these specific situations:</p>
   <ul>
     <li>With service providers who process data on our behalf, under strict data processing agreements — <strong>Sahha</strong> (biometric and health data aggregation), <strong>Supabase</strong> (account data, application database and file storage), <strong>RevenueCat</strong> (subscription entitlements), <strong>Firebase</strong> (push notifications and crash diagnostics), <strong>OpenAI</strong> (COACH AI coaching replies, and reading the meal, menu, supplement-label and workout photos and PDFs you choose), <strong>Perplexity</strong> (finding sources for figures in COACH replies), <strong>Anthropic</strong> (checking and finalising COACH replies before you see them), <strong>Stripe</strong> (payments) and <strong>Shopify</strong> (commerce)</li>
+    <!-- D27 B. S-T2 ANSWERED (Stewart 23 Nov, M11 item 41: "List Open-Meteo and Mapbox separately as processors,
+         and ask each for a data processing agreement."). The first item above is back to its committed list; the
+         two items below are our draft wording (WORDING-PENDING: show Stewart before publishing). Facts checked
+         23 Nov on their public pages: Open-Meteo's terms mention no DPA and say "OpenMeteo GmbH acts as an
+         independent data controller", keeping request logs (IP addresses and URLs) for 90 days; Mapbox publishes a
+         Customer DPA, applicability to our account unconfirmed. Do NOT publish before (1) the D27 server settings
+         are live, (2) both DPA requests are SENT (yakuru-app docs/QA-11-23/letters/D41-DPA-*.txt: the items say
+         "we have asked"), (3) Stewart OKs these two items. When a DPA is signed, move that provider into the first
+         item and delete its item below. Strip this comment before publishing. -->
+    <li>With <strong>Mapbox</strong> (maps, place search, directions and route pictures), which we use under its published terms: your phone sends the map area, your search and route points to Mapbox directly. We have asked Mapbox for a data processing agreement and will list it with the providers above once one is signed.</li>
+    <li>With <strong>Open-Meteo</strong> (weather, air quality and ground heights), which we use under its published terms: Yakuru's server sends it positions rounded to about 1 km, or about 11 m for route heights, and nothing that identifies you. Open-Meteo's terms say it acts as an independent data controller and keeps its request logs for up to 90 days. We have asked Open-Meteo for a data processing agreement and will list it with the providers above once one is signed.</li>
     <li>With coaches or teammates you explicitly authorize via granular sharing controls</li>
     <li>With an AI assistant you connect yourself through <a href="#connected-ai">Connected AI</a> — only the topics you choose, and only while it stays connected</li>
     <li>With law enforcement when required by valid legal process</li>
     <li>In connection with a merger, acquisition, or sale of assets — with advance notice to affected users</li>
     <li>In aggregated, anonymized form for research partnerships (opt-in only)</li>
   </ul>
-  <p class="note">All service providers are bound by contracts that prohibit them from using your data for their own purposes.</p>
+  <!-- D27 B / M11 item 41: the note now names the first item only (Open-Meteo and Mapbox are not yet under a
+       contract that says this). Strip this comment before publishing. -->
+  <p class="note">The service providers in the first item above are bound by contracts that prohibit them from using your data for their own purposes.</p>
 
   <h2 id="rights">Your Rights (GDPR, CCPA, Australian Privacy Principles)</h2>
   <p>You have comprehensive rights over your personal data regardless of where you live:</p>
