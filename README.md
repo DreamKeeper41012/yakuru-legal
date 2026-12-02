@@ -45,7 +45,7 @@ branches get preview deployments.
 The pages are hand-written HTML with no templating — edit them directly. Keep
 the "last updated" date in each page current, and keep the contact addresses
 (`privacy@yakuruhealth.com`, `legal@yakuruhealth.com`,
-`support@yakuruhealth.com`) in sync with what the store listings declare.
+`hello@yakuruhealth.com` (support)) in sync with what the store listings declare.
 
 When a URL changes, add a redirect in `vercel.json` rather than breaking a link
 that a store listing or a shipped app build already points at.
